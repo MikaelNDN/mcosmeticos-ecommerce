@@ -61,6 +61,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/perfumes", "/api/perfumes/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PUT, "/api/perfumes", "/api/perfumes/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/perfumes", "/api/perfumes/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/api/pedidos/*/status").hasRole("ADMIN")
                         .requestMatchers("/api/usuarios/me").authenticated()
                         .anyRequest().authenticated()
                 )
@@ -88,7 +89,7 @@ public class SecurityConfig {
                 "https://m-cosmeticos.vercel.app",
                 "https://*.vercel.app"
         ));
-        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD"));
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
 

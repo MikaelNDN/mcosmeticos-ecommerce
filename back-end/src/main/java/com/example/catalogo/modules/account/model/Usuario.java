@@ -49,9 +49,17 @@ public class Usuario implements UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         if (this.role != null && this.role.name().equalsIgnoreCase("ADMIN")) {
-            return List.of(new SimpleGrantedAuthority("ADMIN"), new SimpleGrantedAuthority("ROLE_ADMIN"));
+            return List.of(
+                    new SimpleGrantedAuthority("ADMIN"),
+                    new SimpleGrantedAuthority("ROLE_ADMIN"),
+                    new SimpleGrantedAuthority("USER"),
+                    new SimpleGrantedAuthority("ROLE_USER")
+            );
         }
-        return List.of(new SimpleGrantedAuthority("USER"));
+        return List.of(
+                new SimpleGrantedAuthority("USER"),
+                new SimpleGrantedAuthority("ROLE_USER")
+        );
     }
 
     @Override
